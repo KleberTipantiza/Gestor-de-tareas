@@ -35,3 +35,32 @@ Al ser un trabajo individual, una sola persona cumple todos los roles:
 - **Entrada:** código en el repositorio y `npm test` operativo.
 - **Salida:** todos los casos diseñados ejecutados y dictamen emitido.
 - **Aceptación:** CA-1 a CA-5 de `docs/01_matriz_calidad.md`, sin modificarlos.
+
+## Casos de prueba
+
+| ID | Tipo | Req. | Descripción | Resultado esperado | Automatizado |
+|---|---|---|---|---|---|
+| CP-01 | Positivo | RF-01 | Crear una tarea con título con espacios sobrantes | id 1, estado `pendiente`, título sin espacios sobrantes, tarea guardada en el archivo | Sí |
+| CP-02 | Positivo | RF-03 | Listar todas, filtrar por estado y obtener por id | Las tres consultas devuelven lo correcto | Sí |
+| CP-03 | Positivo | RF-04 | Cambiar el estado a `en_progreso` | Estado nuevo; `updatedAt` cambia y `createdAt` no | Sí |
+| CP-04 | Positivo | RF-05, RNF-01 | Eliminar una tarea y recrear el servicio | La tarea ya no aparece tras recargar; la siguiente tarea no reutiliza el id eliminado | Sí |
+| CN-01 | Negativo | RF-02 | Título vacío, solo espacios, no texto o con carácter de control | ValidationError en todos; no se guarda nada | Sí |
+| CN-02 | Límite | RF-02 | Título de 100 y de 101 caracteres | 100 se acepta, 101 se rechaza | Sí |
+| CN-03 | Negativo | RF-04, RF-06 | Ids no enteros, negativos, 0 e inexistentes, y un estado desconocido | ValidationError o NotFoundError; los datos no se alteran | Sí |
+| CR-01 | Recuperación | RNF-01 | Archivo JSON corrupto al iniciar | Se crea un respaldo, la lista queda vacía y la app sigue funcionando | Sí |
+| CM-01 | Positivo | RF-01 a RF-05 | Flujo completo por consola | Salidas correctas y código de salida 0 | No (manual) |
+| CM-02 | Negativo | RF-02, RF-06 | Errores por consola: título vacío, id inválido, id inexistente, estado inválido, comando desconocido | Mensaje claro y código de salida 1 | No (manual) |
+
+**Totales:** 10 casos (5 positivos, 4 negativos o de límite, 1 de recuperación); 8 automatizados y 2 manuales.
+
+## Trazabilidad requisito → casos
+
+| Requisito | Casos |
+|---|---|
+| RF-01 | CP-01, CN-01, CN-02, CM-01 |
+| RF-02 | CN-01, CN-02, CM-02 |
+| RF-03 | CP-02, CM-01 |
+| RF-04 | CP-03, CN-03, CM-01 |
+| RF-05 | CP-04, CM-01 |
+| RF-06 | CN-03, CM-02 |
+| RNF-01 (persistencia y recuperación) | CP-04, CR-01 |

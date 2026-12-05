@@ -1,16 +1,16 @@
-﻿[32mΓ£ö CP-01 Crear tarea v├ílida: se guarda con id 1, estado pendiente y t├¡tulo recortado [90m(13.3752ms)[39m[39m
-[32mΓ£ö CP-02 Consultar tareas: lista todas, filtra por estado y obtiene por id [90m(25.3848ms)[39m[39m
-[32mΓ£ö CP-03 Actualizar estado: cambia el estado y renueva updatedAt [90m(7.2913ms)[39m[39m
-[32mΓ£ö CP-04 Eliminar tarea: desaparece y el cambio persiste al recrear el servicio [90m(14.7871ms)[39m[39m
-[32mΓ£ö CN-01 T├¡tulo inv├ílido: vac├¡o, solo espacios, no texto o con caracteres de control [90m(3.8623ms)[39m[39m
-[32mΓ£ö CN-02 L├¡mite del t├¡tulo: 100 caracteres se aceptan y 101 se rechazan [90m(4.6086ms)[39m[39m
-[32mΓ£ö CN-03 Ids y estados inv├ílidos: id no entero, negativo, inexistente y estado desconocido [90m(9.3905ms)[39m[39m
-[32mΓ£ö CR-01 Archivo corrupto: se respalda, la app arranca vac├¡a y sigue funcionando [90m(9.4621ms)[39m[39m
-[34mΓä╣ tests 8[39m
-[34mΓä╣ suites 0[39m
-[34mΓä╣ pass 8[39m
-[34mΓä╣ fail 0[39m
-[34mΓä╣ cancelled 0[39m
-[34mΓä╣ skipped 0[39m
-[34mΓä╣ todo 0[39m
-[34mΓä╣ duration_ms 299.2921[39m
+✔ CP-01 Crear tarea válida: se guarda con id 1, estado pendiente y título recortado (5.917ms)
+✔ CP-02 Consultar tareas: lista todas, filtra por estado y obtiene por id (11.4687ms)
+✔ CP-03 Actualizar estado: cambia el estado y renueva updatedAt (3.8774ms)
+✔ CP-04 Eliminar tarea: desaparece y el cambio persiste al recrear el servicio (10.2518ms)
+✔ CN-01 Título inválido: vacío, solo espacios, no texto o con caracteres de control (1.0878ms)
+✔ CN-02 Límite del título: 100 caracteres se aceptan y 101 se rechazan (1.9069ms)
+✔ CN-03 Ids y estados inválidos: id no entero, negativo, inexistente y estado desconocido (4.8352ms)
+✔ CR-01 Archivo corrupto: se respalda, la app arranca vacía y sigue funcionando (4.1547ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.5971

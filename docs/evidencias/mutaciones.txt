@@ -1,0 +1,13 @@
+Pruebas de mutación manuales (defectos inyectados a propósito en src/ para comprobar que las pruebas los detectan)
+Ambiente: Node.js v24.0 · Windows 11 · PowerShell · 12/05/2026
+
+ M1  validator.js: MAX_TITLE_LENGTH 100 -> 101            Detectada  (falla CN-02: no se lanzó ValidationError con 101 caracteres)
+ M2  taskService.js: remove() no llama a storage.save()   Detectada  (falla CP-04: la tarea eliminada seguía en el archivo)
+ M3  storage.js: recuperación de corrupción desactivada   Detectada  (falla CR-01: StorageError "corrupto")
+ M4  validator.js: validateId acepta 0 (id <= 0 -> < 0)   Detectada  (falla CN-03: NotFoundError en lugar de ValidationError)
+ M5  validator.js: el título no se recorta (sin trim())   Detectada  (fallan CP-01 y CN-01)
+
+Mutation score: 5 / 5 = 100 %
+
+Procedimiento: tras cada mutación se ejecutó npm test y se restauró el código original con git checkout.
+Con el código original, la suite quedó en 8/8 aprobada.

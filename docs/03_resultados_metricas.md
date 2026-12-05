@@ -22,7 +22,7 @@ Las evidencias están en `docs/evidencias/`.
 | Operaciones básicas cubiertas | operaciones con caso positivo aprobado / 4 | 4 / 4 = **100 %** | CA-1: 100 % | Sí |
 | Cobertura de líneas (núcleo) | líneas ejecutadas / líneas totales | validator 100 % · taskService 100 % · storage 91,89 % | CA-5: ≥ 80 % por módulo | Sí |
 | Defectos abiertos por severidad | conteo por severidad | **PENDIENTE** | CA-2: 0 críticos y 0 altos | — |
-| *Mutation score* (métrica técnica) | mutaciones detectadas / inyectadas | **PENDIENTE** | informativo | — |
+| *Mutation score* (métrica técnica) | mutaciones detectadas / inyectadas | **5 / 5 = 100 %** | informativo | — |
 | Escrituras simultáneas (métrica técnica) | (esperadas − guardadas) / esperadas | **PENDIENTE** | sin pérdida silenciosa | — |
 
 ## 3. Cobertura de código
@@ -47,7 +47,21 @@ Las evidencias están en `docs/evidencias/`.
 
 ## 4. Pruebas de mutación
 
-**PENDIENTE.** Se completa en el siguiente paso.
+Se inyectaron cinco defectos a propósito, uno por vez, y se ejecutó `npm test` tras cada uno. Evidencia: `docs/evidencias/mutaciones.txt`.
+
+| Mutación | Cambio | Resultado | Prueba que falló |
+|---|---|---|---|
+| M1 | Límite del título 100 → 101 | Detectada | CN-02 |
+| M2 | `remove()` no persiste el cambio | Detectada | CP-04 |
+| M3 | Recuperación de archivo corrupto desactivada | Detectada | CR-01 |
+| M4 | `validateId` acepta el id 0 | Detectada | CN-03 |
+| M5 | El título no se recorta | Detectada | CP-01 y CN-01 |
+
+**Mutation score: 5 / 5 = 100 %.**
+
+**Interpretación:** cada defecto fue detectado por la prueba que protege ese comportamiento, lo que indica que los resultados esperados de los casos no dependen del código que verifican. En M4 la detección dependió de comprobar el tipo de error y no solo su existencia.
+
+**Limitación:** son cinco mutaciones elegidas a mano; es una muestra, no un análisis exhaustivo. Un 100 % indica que las pruebas detectan esos cinco defectos, no que detecten cualquier defecto. No se inyectaron mutaciones en `cli.js`, que no tiene pruebas automatizadas.
 
 ## 5. Defectos y hallazgos
 

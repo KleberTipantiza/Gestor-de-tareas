@@ -8,7 +8,7 @@ Decidir si el gestor de tareas puede entregarse, evaluando adecuación funcional
 **Excluido:** rendimiento con grandes volúmenes de datos, seguridad, usabilidad avanzada, múltiples plataformas e interfaz gráfica.
 
 ## Ambiente
-- Sistema operativo: Windows [10/11], PowerShell.
+- Sistema operativo: Windows 11, PowerShell.
 - Node.js: v24.10.0
 - Dependencias externas: ninguna.
 - Ejecutor de pruebas: `node:test` (incluido en Node).
@@ -27,8 +27,8 @@ Decidir si el gestor de tareas puede entregarse, evaluando adecuación funcional
 
 ## Responsables
 Al ser un trabajo individual, una sola persona cumple todos los roles:
-- Diseño de pruebas y ejecución: [tu nombre], como evaluador.
-- Corrección de defectos: [tu nombre], como desarrollador.
+- Diseño de pruebas y ejecución: Kleber Tipantiza, como evaluador.
+- Corrección de defectos: Kleber Tipantiza, como desarrollador.
 - Aceptación: docente.
 
 ## Criterios

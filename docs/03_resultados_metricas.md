@@ -23,7 +23,8 @@ Las evidencias están en `docs/evidencias/`.
 | Cobertura de líneas (núcleo) | líneas ejecutadas / líneas totales | validator 100 % · taskService 100 % · storage 91,89 % | CA-5: ≥ 80 % por módulo | Sí |
 | Defectos abiertos por severidad | conteo por severidad | **PENDIENTE** | CA-2: 0 críticos y 0 altos | — |
 | *Mutation score* (métrica técnica) | mutaciones detectadas / inyectadas | **5 / 5 = 100 %** | informativo | — |
-| Escrituras simultáneas (métrica técnica) | (esperadas − guardadas) / esperadas | **PENDIENTE** | sin pérdida silenciosa | — |
+| Defectos abiertos por severidad | conteo por severidad | Crítica 0 · Alta 0 · **Media 1** · Baja 0 | CA-2: 0 críticos y 0 altos | Sí (con 1 medio abierto) |
+| Escrituras simultáneas (métrica técnica) | (esperadas − guardadas) / esperadas | **2 / 240 = 0,83 %** (1 con error visible y 1 perdida en silencio; pérdida en 1 de 3 rondas) | sin pérdida silenciosa | **No** |
 
 ## 3. Cobertura de código
 
@@ -65,8 +66,35 @@ Se inyectaron cinco defectos a propósito, uno por vez, y se ejecutó `npm test`
 
 ## 5. Defectos y hallazgos
 
-**PENDIENTE.** Se completa después de la mutación y del experimento de escrituras simultáneas.
+**Experimento de escrituras simultáneas.** Dos procesos ejecutaron 40 altas cada uno al mismo tiempo sobre el mismo archivo, en 3 rondas (80 altas esperadas por ronda). Evidencia: `docs/evidencias/experimento_concurrencia.txt`.
+
+| Ronda | Con éxito | Con error visible | Guardadas | Perdidas en silencio |
+|---|---|---|---|---|
+| 1 | 79 | 1 | 78 | 1 |
+| 2 | 80 | 0 | 80 | 0 |
+| 3 | 80 | 0 | 80 | 0 |
+
+| ID | Descripción | Severidad | Estado |
+|---|---|---|---|
+| D-01 | Con dos procesos escribiendo a la vez, una operación informó éxito pero la tarea no quedó guardada, y otra terminó con error. El diseño lee todo el archivo, modifica y lo reescribe, sin bloqueo entre procesos. | **Media**: la pérdida fue silenciosa, pero solo ocurre con acceso simultáneo, fuera del uso previsto (un usuario, un proceso), y se observó en 1 de 3 rondas. | **Abierto** |
+
+La causa del error visible no se diagnosticó, porque el script descartaba los mensajes de error. Que sea consecuencia del acceso simultáneo es una hipótesis.
 
 ## 6. Limitaciones de la interpretación y riesgos residuales
 
-**PENDIENTE.** Se redacta al final de la fase, cuando estén todos los resultados.
+**Limitaciones**
+- Diez casos diseñados por quien escribió el código no demuestran la ausencia de defectos.
+- `cli.js` no está cubierto por pruebas automatizadas; solo lo verifican CM-01 y CM-02.
+- Quedan sin cubrir en `storage.js` las líneas 39-40, 58-59 y 67-68 (errores de disco) y la cobertura de ramas es 75 %.
+- Las cinco mutaciones se eligieron a mano; son una muestra, no un análisis exhaustivo.
+- El experimento de concurrencia tuvo 3 rondas en una sola máquina (Windows, Node v24.10.0) y su resultado es intermitente: 2 de 3 rondas no mostraron pérdida. No permite estimar la frecuencia del problema ni descartar que ocurra más seguido bajo otra carga.
+- No se evaluaron rendimiento, seguridad, usabilidad ni portabilidad. El resultado solo vale para los tres atributos seleccionados.
+
+**Riesgos residuales**
+
+| ID | Riesgo residual | Estado |
+|---|---|---|
+| R-03 | Pérdida de actualizaciones por acceso simultáneo (D-01) | Materializado y abierto; mitigado documentando el uso desde un solo proceso |
+| R-02 | Fallos de disco no probados (líneas sin cubrir en `storage.js`) | Abierto, probabilidad baja |
+| R-05 | Falsa confianza por pruebas débiles | Mitigado con mutación (5/5 detectadas) |
+| R-01, R-04 | Datos inválidos y reutilización de ids | Mitigados y verificados (CN-01 a CN-03, CP-04) |

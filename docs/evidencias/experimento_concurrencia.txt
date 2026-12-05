@@ -1,0 +1,7 @@
+﻿=== Experimento de concurrencia (riesgo R-03) ===
+Node v24.10.0 | 2026-12-05
+Escenario: 2 procesos simultaneos, cada uno ejecuta 40 altas (80 esperadas por ronda).
+
+Ronda 1: esperadas 80 | terminaron con exito 79 | con error visible 1 | guardadas 78 (ids unicos: 78) | perdidas en silencio: 1
+Ronda 2: esperadas 80 | terminaron con exito 80 | con error visible 0 | guardadas 80 (ids unicos: 80) | perdidas en silencio: 0
+Ronda 3: esperadas 80 | terminaron con exito 80 | con error visible 0 | guardadas 80 (ids unicos: 80) | perdidas en silencio: 0

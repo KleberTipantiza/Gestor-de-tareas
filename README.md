@@ -43,3 +43,6 @@ src/
   storage.js       persistencia JSON, escritura atómica y recuperación ante archivo corrupto
   errors.js        errores de dominio (Validation, NotFound, Storage)
 ```
+
+## Limitaciones conocidas
+- **Uso desde un solo proceso a la vez.** Con escrituras simultáneas sobre el mismo archivo se pueden perder tareas sin aviso (ver `docs/evidencias/experimento_concurrencia.txt`).

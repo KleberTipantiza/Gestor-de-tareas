@@ -8,6 +8,7 @@ const path = require('node:path');
 
 const { JsonStorage } = require('../src/storage');
 const { TaskService } = require('../src/taskService');
+const { ValidationError, NotFoundError } = require('../src/errors');
 
 // Crea un servicio aislado: archivo temporal propio y reloj controlable.
 function setup() {
@@ -58,4 +59,47 @@ test('CP-04 Eliminar tarea: desaparece y el cambio persiste al recrear el servic
   const reloaded = new TaskService(new JsonStorage(file));
   assert.deepEqual(reloaded.list().map((t) => t.title), ['Conservar']);
   assert.equal(reloaded.create('Nueva').id, 3, 'los ids no se reutilizan');
+});
+
+// ---------- Casos negativos / límite ----------
+
+test('CN-01 Título inválido: vacío, solo espacios, no texto o con caracteres de control', () => {
+  const { service, file } = setup();
+  for (const bad of ['', '    ', null, 42, 'abc\u0000def']) {
+    assert.throws(() => service.create(bad), ValidationError);
+  }
+  assert.equal(fs.existsSync(file), false, 'no debe guardarse nada si la validación falla');
+});
+
+test('CN-02 Límite del título: 100 caracteres se aceptan y 101 se rechazan', () => {
+  const { service } = setup();
+  // Valores literales del requisito RF-02, no la constante del código.
+  assert.doesNotThrow(() => service.create('x'.repeat(100)));
+  assert.throws(() => service.create('x'.repeat(101)), ValidationError);
+});
+
+test('CN-03 Ids y estados inválidos: id no entero, negativo, inexistente y estado desconocido', () => {
+  const { service } = setup();
+  service.create('Única');
+  for (const badId of ['1', 0, -3, 1.5, NaN, undefined]) {
+    assert.throws(() => service.getById(badId), ValidationError);
+  }
+  assert.throws(() => service.getById(99), NotFoundError);
+  assert.throws(() => service.updateStatus(99, 'completada'), NotFoundError);
+  assert.throws(() => service.remove(99), NotFoundError);
+  assert.throws(() => service.updateStatus(1, 'terminada'), ValidationError);
+  assert.equal(service.getById(1).status, 'pendiente', 'el dato no se altera tras errores');
+});
+
+// ---------- Caso de recuperación ----------
+
+test('CR-01 Archivo corrupto: se respalda, la app arranca vacía y sigue funcionando', () => {
+  const { service, storage, file, dir } = setup();
+  fs.writeFileSync(file, '{ esto no es JSON válido', 'utf8');
+  assert.deepEqual(service.list(), []);
+  assert.ok(storage.lastRecoveryBackup, 'debe registrar la ruta del respaldo');
+  assert.ok(fs.existsSync(storage.lastRecoveryBackup), 'el respaldo debe existir');
+  assert.equal(service.create('Después de recuperar').id, 1);
+  const backups = fs.readdirSync(dir).filter((f) => f.includes('.corrupt-'));
+  assert.equal(backups.length, 1);
 });
